@@ -60,7 +60,7 @@ This project provides insights into **risk levels, tectonic behavior, aftershock
 
 ### 🔹 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/earthquake-decision-support-dashboard.git
+git clone https://github.com/makader-32bc/earthquake-decision-support-dashboard.git
 cd earthquake-decision-support-dashboard
 ```
 
