@@ -250,12 +250,12 @@ else:
 
     st.markdown("---")
     st.header("🗺️ Risk Map")
-    fig_map = px.scatter_mapbox(
+    fig_map = px.scatter_map(
         filter_df, lat="latitude", lon="longitude",
         size="magnitude", color="magnitude",
         color_continuous_scale="Reds", size_max=20, opacity=0.8,
         hover_name="place", hover_data=["risk_level", "depth", "time", "tectonic_type"],
-        mapbox_style="open-street-map", zoom=3
+        map_style="open-street-map", zoom=3
     )
     fig_map.update_layout(height=600, margin=dict(r=0, t=40, l=0, b=0))
     st.plotly_chart(fig_map, use_container_width=True)
@@ -274,7 +274,7 @@ else:
         clusters['cluster_id'] = (clusters['hours_since_prev'] > 24).cumsum()
 
         # Plot with visible markers
-        fig_cluster = px.scatter_mapbox(
+        fig_cluster = px.scatter_map(
             clusters,
             lat="latitude",
             lon="longitude",
@@ -291,7 +291,7 @@ else:
                 "cluster_id": True
             },
             title="💥 Detected Aftershock Clusters",
-            mapbox_style="open-street-map"
+            map_style="open-street-map"
         )
         fig_cluster.update_layout(height=600, showlegend=False)
         st.plotly_chart(fig_cluster, use_container_width=True)
